@@ -1,65 +1,72 @@
 # Fugu Code
 
-Agentic coding assistant for **Sakana Fugu / Fugu Ultra**, built as a native VS Code sidebar.
+**Sakana Fugu / Fugu Ultra** 専用のエージェント型コーディングアシスタント。VS Code のサイドバーとして動作する拡張機能です。
 
-## Why this exists
+## なぜ作ったか
 
-General agentic clients (Cline, etc.) force the model into the strict OpenAI
-`tool_calls` protocol. Fugu — being a multi-agent orchestration model — does not
-reliably satisfy that format, producing errors like *"Invalid API Response:
-returned tool calls that Cline cannot process."*
+一般的なエージェント型クライアント（Cline など）は、モデルに対して OpenAI の厳格な
+`tool_calls` プロトコルを要求します。Fugu はマルチエージェント・オーケストレーション型
+モデルであり、この形式を安定して満たせず、*"Invalid API Response: returned tool calls
+that Cline cannot process"* といったエラーになります。
 
-Fugu Code uses a **tolerant text protocol** instead: the model emits plain
-fenced code blocks, which any chat model can produce. This keeps the agentic
-loop (read → write → run → observe → continue) robust on Fugu.
+Fugu Code は代わりに**寛容なテキストプロトコル**を採用しています。モデルは通常のフェンスド
+コードブロックを出力するだけでよく、これはどのチャットモデルでも生成できます。これにより、
+エージェントのループ（読み込み → 書き込み → 実行 → 観測 → 継続）が Fugu 上でも安定して動作します。
 
-## Action protocol
+## アクションプロトコル
 
-The model drives the workspace by emitting fenced blocks:
+モデルは以下のフェンスドブロックを出力することでワークスペースを操作します。
 
-- Write a file (full content):
+- ファイルの作成・上書き（全文を出力）:
   ````
   ```fugu-write path/to/file.ext
-  <entire file content>
+  <ファイルの全内容>
   ```
   ````
-- Run a shell command (in workspace root):
+- シェルコマンドの実行（ワークスペースルートで実行）:
   ````
   ```fugu-run
   npm test
   ```
   ````
-- Read a file into context:
+- ファイルを文脈に読み込む:
   ````
   ```fugu-read path/to/file.ext
   ```
   ````
 
-Each action requires approval in the sidebar (configurable per kind).
+各アクションはサイドバーで承認が必要です（種類ごとに自動承認の設定が可能）。
 
-## Setup
+## セットアップ
 
-1. Open the **Fugu Code** view in the activity bar.
-2. On first message, paste your Sakana API key (`fish_…`), or run
-   **Fugu: Set API Key**. The key is stored in VS Code SecretStorage.
-   - Fallbacks if SecretStorage is empty: `FUGU_API_KEY` env var, or `~/.fugu/key`.
+1. アクティビティバーの **Fugu Code** ビューを開く。
+2. 初回メッセージ送信時に Sakana API キー（`fish_…`）を貼り付けるか、コマンド
+   **Fugu: Set API Key** を実行する。キーは VS Code の SecretStorage に保存されます。
+   - SecretStorage が空の場合のフォールバック: 環境変数 `FUGU_API_KEY`、または `~/.fugu/key`。
 
-## Settings
+## チャット履歴
 
-| Setting | Default | Meaning |
+- 会話は 1 ターンごとに `~/.fugu/history/<id>.json` へ**自動保存**されます。
+- VS Code を再起動・リロードすると、**最後に開いていた会話が自動で復元**されます。
+- サイドバー上部の**履歴アイコン（🕐）**から過去のチャットを一覧・選択して開けます。
+- コマンド **Fugu: Delete Chat** で不要な会話を削除できます。
+
+## 設定
+
+| 設定キー | 既定値 | 意味 |
 |---|---|---|
-| `fuguCode.model` | `fugu-ultra` | `fugu-ultra` (quality) or `fugu` (fast) |
-| `fuguCode.baseUrl` | `https://api.sakana.ai/v1` | OpenAI-compatible endpoint |
-| `fuguCode.autoApproveReads` | `true` | Auto-approve read-only file reads |
-| `fuguCode.autoApproveCommands` | `false` | Auto-approve shell commands (keep off) |
-| `fuguCode.autoApproveWrites` | `false` | Auto-approve file writes |
-| `fuguCode.maxIterations` | `12` | Agentic loop cap per message |
+| `fuguCode.model` | `fugu-ultra` | `fugu-ultra`（高品質）または `fugu`（高速） |
+| `fuguCode.baseUrl` | `https://api.sakana.ai/v1` | OpenAI 互換エンドポイント |
+| `fuguCode.autoApproveReads` | `true` | 読み取り専用のファイル読込を自動承認 |
+| `fuguCode.autoApproveCommands` | `false` | シェルコマンドを自動承認（安全のため OFF 推奨） |
+| `fuguCode.autoApproveWrites` | `false` | ファイル書き込みを自動承認 |
+| `fuguCode.maxIterations` | `12` | 1 メッセージあたりのエージェントループ上限 |
 
-## Debugging
+## デバッグ
 
-All API calls and key resolution are logged to the **Fugu Code** output channel
-(View → Output → "Fugu Code").
+すべての API 通信とキー解決の状況は、出力チャンネル **Fugu Code**
+（表示 → 出力 → "Fugu Code"）に記録されます。
 
-## License
+## ライセンス
 
 MIT
