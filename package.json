@@ -1,0 +1,133 @@
+{
+  "name": "fugu-code",
+  "displayName": "Fugu Code",
+  "description": "Sakana Fugu / Fugu Ultra agentic coding assistant for VS Code. Tolerant code-block protocol — works where strict tool-calling clients fail.",
+  "version": "0.2.0",
+  "publisher": "masafy",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "fuguCode",
+          "title": "Fugu Code",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "fuguCode": [
+        {
+          "id": "fuguCode.chat",
+          "name": "Fugu Ultra",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "fuguCode.setApiKey",
+        "title": "Fugu: Set API Key",
+        "category": "Fugu"
+      },
+      {
+        "command": "fuguCode.newChat",
+        "title": "Fugu: New Chat",
+        "category": "Fugu",
+        "icon": "$(add)"
+      },
+      {
+        "command": "fuguCode.history",
+        "title": "Fugu: Chat History",
+        "category": "Fugu",
+        "icon": "$(history)"
+      },
+      {
+        "command": "fuguCode.deleteChat",
+        "title": "Fugu: Delete Chat",
+        "category": "Fugu"
+      },
+      {
+        "command": "fuguCode.sendSelection",
+        "title": "Fugu: Send Selection to Chat",
+        "category": "Fugu"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "fuguCode.history",
+          "when": "view == fuguCode.chat",
+          "group": "navigation@1"
+        },
+        {
+          "command": "fuguCode.newChat",
+          "when": "view == fuguCode.chat",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "fuguCode.sendSelection",
+          "when": "editorHasSelection",
+          "group": "fugu"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Fugu Code",
+      "properties": {
+        "fuguCode.model": {
+          "type": "string",
+          "default": "fugu-ultra",
+          "enum": [
+            "fugu-ultra",
+            "fugu"
+          ],
+          "description": "Sakana model to use. fugu-ultra = highest quality, fugu = faster."
+        },
+        "fuguCode.baseUrl": {
+          "type": "string",
+          "default": "https://api.sakana.ai/v1",
+          "description": "OpenAI-compatible base URL for the Sakana API."
+        },
+        "fuguCode.autoApproveReads": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically approve file-read actions (safe, read-only)."
+        },
+        "fuguCode.autoApproveCommands": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically approve shell command execution. Leave OFF for safety."
+        },
+        "fuguCode.autoApproveWrites": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically approve file writes. Leave OFF to review diffs."
+        },
+        "fuguCode.maxIterations": {
+          "type": "number",
+          "default": 12,
+          "description": "Max agentic loop iterations per user message (safety cap)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2"
+  }
+}

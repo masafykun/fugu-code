@@ -1,0 +1,144 @@
+:root {
+  --gap: 10px;
+}
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background: var(--vscode-sideBar-background);
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--gap);
+}
+.msg {
+  margin-bottom: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+.msg .role {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  opacity: .6;
+  margin-bottom: 4px;
+}
+.msg.user .bubble {
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.msg.assistant .bubble { padding: 2px 0; }
+.msg pre {
+  background: var(--vscode-textCodeBlock-background, rgba(127,127,127,.12));
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+}
+.msg code {
+  font-family: var(--vscode-editor-font-family, monospace);
+  background: var(--vscode-textCodeBlock-background, rgba(127,127,127,.12));
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.msg pre code { background: none; padding: 0; }
+
+.action-card {
+  border: 1px solid var(--vscode-panel-border, rgba(127,127,127,.3));
+  border-radius: 8px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+.action-card .head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--vscode-editorWidget-background, rgba(127,127,127,.08));
+  font-size: 12px;
+}
+.action-card .kind {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.kind.write { background: #2d7d46; color: #fff; }
+.kind.run { background: #b5762a; color: #fff; }
+.kind.read { background: #3b6ea5; color: #fff; }
+.action-card .arg { opacity: .85; font-family: var(--vscode-editor-font-family, monospace); font-size: 11px; }
+.action-card pre { margin: 0; border-radius: 0; max-height: 220px; }
+.action-card .buttons {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+}
+.action-card .result {
+  padding: 6px 10px;
+  font-size: 11px;
+  border-top: 1px solid var(--vscode-panel-border, rgba(127,127,127,.3));
+}
+.result.ok { color: var(--vscode-testing-iconPassed, #2d7d46); }
+.result.fail { color: var(--vscode-errorForeground, #e51400); }
+
+button {
+  font-family: inherit;
+  font-size: 12px;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 12px;
+  cursor: pointer;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+button:hover { background: var(--vscode-button-hoverBackground); }
+button.secondary {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+#composer {
+  border-top: 1px solid var(--vscode-panel-border, rgba(127,127,127,.3));
+  padding: var(--gap);
+}
+#status { font-size: 11px; opacity: .7; min-height: 14px; margin-bottom: 4px; }
+#input {
+  width: 100%;
+  resize: vertical;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, rgba(127,127,127,.4));
+  border-radius: 6px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: inherit;
+}
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+#modelBadge {
+  font-size: 11px;
+  opacity: .7;
+  margin-right: auto;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+.error { color: var(--vscode-errorForeground, #e51400); }
+.info { opacity: .7; font-style: italic; font-size: 12px; }
+.typing::after { content: "▍"; animation: blink 1s step-start infinite; }
+@keyframes blink { 50% { opacity: 0; } }
